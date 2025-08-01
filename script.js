@@ -1,8 +1,8 @@
 // Initialize confettiParticles at the top of the script
 let confettiParticles = []; // Initialize the confettiParticles array
 
-// Set your birthday date to August 1, 2025, at midnight UTC time
-const birthdayDate = new Date(Date.UTC(2025, 7, 1, 0, 0, 0)); // August is month 7 (0-indexed)
+// Set your birthday date to August 1, 2025, at midnight local time
+const birthdayDate = new Date(2025, 7, 1, 0, 0, 0); // August is month 7 (0-indexed)
 const countdownElem = document.getElementById('timer');
 
 // Countdown function
@@ -39,7 +39,7 @@ window.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => {
         if (audio.paused) {
             audio.play().catch(error => {
-                console.log('Error playing audio:', error);
+                console.log('Error playing audio:', error); // Catch and log audio play errors
             });
             button.textContent = "Pause Music";
         } else {
@@ -74,7 +74,7 @@ document.getElementById('submit-button').addEventListener('click', () => {
     // Hide feedback after 3 seconds
     setTimeout(() => {
         feedback.textContent = '';
-        feedback.style.color = '';
+        feedback.style.color = ''; // Reset the color to default
     }, 3000);
 });
 
@@ -109,7 +109,6 @@ function triggerConfetti() {
 
 // Animate confetti particles
 function animateConfetti() {
-    resizeCanvas(); // Ensure the canvas size updates during animation
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     confettiParticles.forEach(p => {
         p.x += p.speedX;
@@ -124,8 +123,6 @@ function animateConfetti() {
         if (p.y > window.innerHeight || p.x > window.innerWidth || p.x < 0) {
             p.x = Math.random() * window.innerWidth;
             p.y = 0;
-            p.speedX = Math.random() * 2 - 1;
-            p.speedY = Math.random() * 2 + 1;
         }
     });
     if (confettiParticles.length > 0) {
