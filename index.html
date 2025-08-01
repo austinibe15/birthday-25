@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Celebration</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Firebase SDK as modules -->
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Happy Birthday to Me!</h1>
+        <p>Happy Birthday to me! Today, I celebrate another year of life filled with joy, growth, and endless possibilities. Here’s to embracing new adventures, making cherished memories, and loving every moment!</p>
+
+        <!-- Gallery with local images -->
+        <div class="gallery">
+            <img src="photos/photo1.jpg" alt="Birthday Image 1" class="picture" />
+            <img src="photos/photo2.jpg" alt="Birthday Image 2" class="picture" />
+            <img src="photos/photo3.jpg" alt="Birthday Image 3" class="picture" />
+        </div>
+
+        <!-- Audio element for music -->
+        <audio id="birthday-music" loop>
+            <source src="/audio/birthday.mp3" type="audio/mpeg" />
+            Your browser does not support the audio element.
+        </audio>
+        <button id="play-music">Play Music</button>
+
+        <!-- Comments section -->
+        <div class="comments-section">
+            <h2>Leave a message!</h2>
+            <input type="text" id="comment-input" placeholder="Write your message here..." />
+            <button id="submit-button">Submit</button>
+            <div id="comments"></div>
+            <p id="feedback-message"></p> <!-- Feedback message will appear here -->
+        </div>
+
+        <!-- Countdown Timer -->
+        <div id="timer"></div>
+    </div>
+
+    <!-- Canvas for confetti animation -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Scripts -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
